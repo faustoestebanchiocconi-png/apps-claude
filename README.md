@@ -1,6 +1,6 @@
-# Mi app
+# Panel de rentabilidad
 
-> **Qué es:** [A COMPLETAR cuando definamos la app]
+> **Qué es:** un panel para ver cuánto ganan de verdad las tiendas Kyntra y Kapture: junta ventas de Shopify, gasto en Meta Ads y comisiones de Mercado Pago.
 
 ## Cómo se usa
 Abrí el link desde el celular (o la compu). No hace falta instalar nada.
