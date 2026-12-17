@@ -1,6 +1,6 @@
 # Panel de rentabilidad
 
-> **Qué es:** un panel para ver cuánto ganan de verdad las tiendas Kyntra y Kapture: junta ventas de Shopify, gasto en Meta Ads y comisiones de Mercado Pago.
+> **Qué es:** un panel para ver cuánto gana de verdad la tienda Kyntra: junta ventas de Shopify, gasto en Meta Ads y comisiones de Mercado Pago.
 
 ## Cómo se usa
 Abrí el link desde el celular (o la compu). No hace falta instalar nada.

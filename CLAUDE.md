@@ -10,12 +10,12 @@ Mariano. Gerente comercial en la industria farmacéutica, **no es programador pr
 - No inventes información sobre el proyecto: si falta algo, preguntá.
 
 ## 1. La app
-**Panel de rentabilidad** para las tiendas online de Mariano, al estilo Escalafy. Uso: trabajo.
+**Panel de rentabilidad** para la tienda online **Kyntra** de Mariano, al estilo Escalafy. Uso: trabajo.
 - **Qué es:** un panel que junta ventas, costos y publicidad y muestra cuánto se gana de verdad.
 - **Para quién es:** solo Mariano por ahora (más adelante quizás su socio, con usuario propio).
-- **Qué problema resuelve:** hoy los números están repartidos entre Shopify, Meta y Mercado Pago; el panel los une y calcula la ganancia neta sin hacer cuentas a mano.
-- **Tiendas:** Kyntra (kyntraoficial.store, Shopify, pesos) y Kapture (kapture.cam, Shopify).
-- **Pantalla de inicio:** ventas, gasto en Meta Ads, ganancia neta y ROAS del día, la semana y el mes; por tienda y las dos sumadas.
+- **Qué problema resuelve:** hoy los números de Kyntra están repartidos entre Shopify, Meta y Mercado Pago; el panel los une y calcula la ganancia neta sin hacer cuentas a mano.
+- **Tienda:** solo **Kyntra** (kyntraoficial.store, Shopify, pesos). Kapture queda afuera (decisión del 17/12).
+- **Pantalla de inicio:** ventas, gasto en Meta Ads, ganancia neta y ROAS del día, la semana y el mes.
 - **Costos que se descuentan:** costo del producto, envío y comisiones de Mercado Pago. Impuestos y gastos fijos: **no por ahora**.
 - **Datos:** carga **automática** desde Shopify, Meta Ads (gasto en USD, se pasa a pesos) y Mercado Pago. Se guardan en Supabase, nunca en el repo.
 - **Seguridad:** el repo es público, así que la app tiene **login** y los datos quedan protegidos con Row Level Security. Las claves de Shopify, Meta y Mercado Pago las carga Mariano en Supabase (Secrets); nunca en el código ni en el chat. Acceso a las cuentas **solo lectura**.
@@ -62,7 +62,7 @@ CLAUDE.md         → este archivo
 | 2026-12-17 | Stack inicial: HTML, CSS y JS puro, sin build. Mobile first. |
 | 2026-12-17 | Publicación en GitHub Pages desde la rama `main`, carpeta raíz. Repo público (requisito de Pages gratis). |
 | 2026-12-17 | Estructura base: `index.html`, `css/`, `js/`, `img/`. |
-| 2026-12-17 | La app es un panel de rentabilidad (estilo Escalafy) para Kyntra y Kapture. Solo Mariano por ahora. |
+| 2026-12-17 | La app es un panel de rentabilidad (estilo Escalafy) solo para Kyntra; Kapture queda afuera. Solo Mariano por ahora. |
 | 2026-12-17 | Datos automáticos desde Shopify, Meta Ads y Mercado Pago, guardados en Supabase (gratis) con login y RLS. Costos: producto, envío y comisión MP. |
 
 ## 6. Estado actual y próximos pasos
