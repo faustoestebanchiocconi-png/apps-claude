@@ -4,31 +4,126 @@
   <meta charset="UTF-8">
   <!-- Ajusta la página al ancho del celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1f4e79">
-  <meta name="description" content="Mi app">
-  <title>Mi app</title>
+  <meta name="theme-color" content="#14324f">
+  <meta name="description" content="Panel de rentabilidad de Kyntra">
+  <title>Kyntra · Rentabilidad</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
   <!-- Encabezado fijo arriba -->
   <header class="encabezado">
-    <h1 class="encabezado__titulo">Mi app</h1>
+    <div>
+      <h1 class="encabezado__titulo">Kyntra</h1>
+      <p class="encabezado__sub">Rentabilidad</p>
+    </div>
+    <div id="acciones" class="acciones" hidden>
+      <button id="boton-ajustes" class="boton-icono" aria-label="Ajustes">⚙️</button>
+      <button id="boton-salir" class="boton-icono boton-icono--texto">Salir</button>
+    </div>
   </header>
 
-  <!-- Contenido principal -->
-  <main class="contenido">
+  <!-- Pantalla de login: se muestra si no hay nadie conectado -->
+  <main id="pantalla-login" class="contenido" hidden>
     <section class="tarjeta">
-      <h2>¡Hola, Mariano!</h2>
-      <p>La base de la app ya está lista. Pronto vamos a sumar las primeras funciones.</p>
-      <button id="boton-probar" class="boton">Probar</button>
-      <p id="mensaje" class="mensaje" aria-live="polite"></p>
+      <h2 class="subtitulo">Entrar al panel</h2>
+      <form id="form-login" novalidate>
+        <label class="campo">
+          <span>Mail</span>
+          <input id="login-email" type="email" autocomplete="email" inputmode="email" required>
+        </label>
+        <label class="campo">
+          <span>Contraseña</span>
+          <input id="login-contrasena" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <p id="login-mensaje" class="mensaje" aria-live="polite"></p>
+        <button type="submit" id="boton-entrar" class="boton">Entrar</button>
+        <button type="button" id="boton-crear" class="boton boton--secundario">Crear mi cuenta</button>
+      </form>
     </section>
   </main>
 
-  <footer class="pie">
-    <small>Hecho con HTML, CSS y JavaScript</small>
-  </footer>
+  <!-- Pantalla del panel: se muestra una vez que entraste -->
+  <main id="pantalla-panel" class="contenido" hidden>
+    <!-- Aviso mientras usamos números inventados -->
+    <p id="aviso-prueba" class="aviso">Estás viendo <strong>datos de prueba</strong>. Los reales llegan en las próximas etapas.</p>
 
+    <!-- Selector de período -->
+    <nav class="periodos" aria-label="Período">
+      <button class="periodo activo" data-periodo="hoy">Hoy</button>
+      <button class="periodo" data-periodo="semana">7 días</button>
+      <button class="periodo" data-periodo="mes">Este mes</button>
+    </nav>
+    <p id="rango" class="rango"></p>
+    <p id="panel-mensaje" class="mensaje" aria-live="polite"></p>
+
+    <!-- Número principal: la ganancia -->
+    <section class="tarjeta tarjeta--destacada">
+      <p class="etiqueta">Ganancia neta</p>
+      <p id="kpi-ganancia" class="numero-grande">—</p>
+      <p id="kpi-margen" class="detalle"></p>
+    </section>
+
+    <!-- Indicadores principales en grilla de 2 columnas -->
+    <section class="grilla">
+      <div class="tarjeta">
+        <p class="etiqueta">Ventas</p>
+        <p id="kpi-ventas" class="numero">—</p>
+        <p id="kpi-pedidos" class="detalle"></p>
+      </div>
+      <div class="tarjeta">
+        <p class="etiqueta">Gasto en Meta</p>
+        <p id="kpi-meta" class="numero">—</p>
+        <p id="kpi-meta-usd" class="detalle"></p>
+      </div>
+      <div class="tarjeta">
+        <p class="etiqueta">ROAS</p>
+        <p id="kpi-roas" class="numero">—</p>
+        <p class="detalle">ventas ÷ gasto Meta</p>
+      </div>
+      <div class="tarjeta">
+        <p class="etiqueta">Ganancia por pedido</p>
+        <p id="kpi-por-pedido" class="numero">—</p>
+        <p class="detalle">promedio</p>
+      </div>
+    </section>
+
+    <!-- Desglose: de dónde sale la ganancia -->
+    <section class="tarjeta">
+      <h2 class="subtitulo">Cómo se calcula</h2>
+      <ul class="desglose">
+        <li><span>Ventas</span><span id="d-ventas"></span></li>
+        <li><span>− Costo de productos</span><span id="d-producto"></span></li>
+        <li><span>− Envíos</span><span id="d-envio"></span></li>
+        <li><span>− Comisiones Mercado Pago</span><span id="d-comision"></span></li>
+        <li><span>− Gasto en Meta</span><span id="d-meta"></span></li>
+        <li class="desglose__total"><span>= Ganancia neta</span><span id="d-ganancia"></span></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Panel de ajustes (se abre desde la tuerca) -->
+  <dialog id="ajustes" class="ajustes">
+    <form id="form-ajustes">
+      <h2 class="subtitulo">Ajustes</h2>
+      <label class="campo">
+        <span>Valor del dólar (en pesos)</span>
+        <input id="campo-dolar" type="number" inputmode="decimal" min="1" step="1" required>
+      </label>
+      <label class="campo">
+        <span>Costo de envío por pedido (en pesos)</span>
+        <input id="campo-envio" type="number" inputmode="decimal" min="0" step="1" required>
+      </label>
+      <p id="ajustes-mensaje" class="mensaje" aria-live="polite"></p>
+      <div class="botones">
+        <button type="button" id="boton-cancelar" class="boton boton--secundario">Cancelar</button>
+        <button type="submit" class="boton">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- El orden importa: primero la conexión, después los cálculos y al final la app -->
+  <script src="js/supabase.js"></script>
+  <script src="js/calculos.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -49,11 +49,20 @@ Mariano. Gerente comercial en la industria farmacéutica, **no es programador pr
 ```
 index.html        → página principal de la app
 css/estilos.css   → estilos (mobile first: primero celular, después pantallas grandes)
-js/app.js         → lógica de la app
+js/supabase.js    → conexión con Supabase (login y lectura de datos, con fetch, sin librerías)
+js/calculos.js    → fechas, períodos y cálculo de ganancia
+js/app.js         → lógica de la pantalla (login, panel y ajustes)
 img/              → imágenes e íconos
 README.md         → descripción corta, cómo se usa y link publicado
 CLAUDE.md         → este archivo
 ```
+## Supabase
+- Proyecto `kyntra-rentabilidad` (id `aincwkkvkqqbssktoazs`, región San Pablo, plan gratis) en la org de teosepu09 (elegido por Mariano el 17/12). En esa org también está `database-remanga`: **no tocarlo**.
+- Tablas: `configuracion` (una fila: dólar y envío), `pedidos` (fecha, total, costo_productos, comision_mp, es_prueba), `gasto_meta` (fecha, gasto_usd, es_prueba), `autorizados` (usuarios que pueden ver datos).
+- Seguridad: RLS en todas las tablas; solo leen los usuarios en `autorizados`. Un trigger autoriza automáticamente **solo al primer usuario** que se registra (Mariano). Los demás no ven nada.
+- Login con mail y contraseña (Supabase Auth). La URL del sitio en Supabase Auth sigue siendo la de defecto, así que el link del mail de confirmación puede terminar en una página rota: la cuenta igual queda confirmada.
+- Las filas con `es_prueba = true` son datos inventados: borrarlas en la etapa 2.
+
 - Rama principal: `main`. GitHub Pages publica desde `main` (carpeta raíz).
 - Link publicado: https://faustoestebanchiocconi-png.github.io/apps-claude/
 
@@ -65,10 +74,16 @@ CLAUDE.md         → este archivo
 | 2026-12-17 | Estructura base: `index.html`, `css/`, `js/`, `img/`. |
 | 2026-12-17 | La app es un panel de rentabilidad (estilo Escalafy) solo para Kyntra; Kapture queda afuera. Solo Mariano por ahora. |
 | 2026-12-17 | Datos automáticos desde Shopify, Meta Ads y Mercado Pago, guardados en Supabase (gratis) con login y RLS. Costos: producto, envío y comisión MP. |
+| 2026-12-17 | Supabase: proyecto `kyntra-rentabilidad` en la org de teosepu09 (elección de Mariano). Login y datos con `fetch`, sin librería de Supabase. |
+| 2026-12-17 | Dólar y envío se guardan en Supabase (tabla `configuracion`), así se ven igual en todos los dispositivos. |
 | 2026-12-17 | Dólar fijo $1.700 y envío fijo $25.000 por pedido, ambos editables desde la app (no se busca cotización automática). |
 
 ## 6. Estado actual y próximos pasos
-- **Hecho:** repo preparado (CLAUDE.md, README, .gitignore, página base mobile first).
-- **Falta:** que Mariano apruebe el plan por etapas propuesto el 17/12 (ver hilo) y arrancar la etapa 1.
-- **Pendiente de Mariano:** activar GitHub Pages a mano (pasos en el README); Claude no tiene permiso para hacerlo desde su entorno.
+**Plan aprobado (17/12):**
+1. Login y panel con datos de ejemplo — **hecha** (falta que Mariano cree su cuenta y la pruebe).
+2. Ventas reales de Kyntra desde Shopify, automáticas cada hora.
+3. Gasto de Meta Ads pasado a pesos, con ROAS y ganancia reales.
+4. Comisiones reales de Mercado Pago y envíos, e instalable como app (PWA).
+
+- **Pendiente de Mariano:** activar GitHub Pages a mano (pasos en el README); crear su cuenta en la app (el primero que se registra queda como dueño).
 - **Problemas conocidos:** ninguno.
