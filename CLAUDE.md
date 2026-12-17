@@ -17,6 +17,7 @@ Mariano. Gerente comercial en la industria farmacéutica, **no es programador pr
 - **Tienda:** solo **Kyntra** (kyntraoficial.store, Shopify, pesos). Kapture queda afuera (decisión del 17/12).
 - **Pantalla de inicio:** ventas, gasto en Meta Ads, ganancia neta y ROAS del día, la semana y el mes.
 - **Costos que se descuentan:** costo del producto, envío y comisiones de Mercado Pago. Impuestos y gastos fijos: **no por ahora**.
+- **Valores fijos (editables desde la app):** dólar a **$1.700** para pasar el gasto de Meta a pesos; envío a **$25.000 por pedido**, lo paga Mariano.
 - **Datos:** carga **automática** desde Shopify, Meta Ads (gasto en USD, se pasa a pesos) y Mercado Pago. Se guardan en Supabase, nunca en el repo.
 - **Seguridad:** el repo es público, así que la app tiene **login** y los datos quedan protegidos con Row Level Security. Las claves de Shopify, Meta y Mercado Pago las carga Mariano en Supabase (Secrets); nunca en el código ni en el chat. Acceso a las cuentas **solo lectura**.
 
@@ -64,6 +65,7 @@ CLAUDE.md         → este archivo
 | 2026-12-17 | Estructura base: `index.html`, `css/`, `js/`, `img/`. |
 | 2026-12-17 | La app es un panel de rentabilidad (estilo Escalafy) solo para Kyntra; Kapture queda afuera. Solo Mariano por ahora. |
 | 2026-12-17 | Datos automáticos desde Shopify, Meta Ads y Mercado Pago, guardados en Supabase (gratis) con login y RLS. Costos: producto, envío y comisión MP. |
+| 2026-12-17 | Dólar fijo $1.700 y envío fijo $25.000 por pedido, ambos editables desde la app (no se busca cotización automática). |
 
 ## 6. Estado actual y próximos pasos
 - **Hecho:** repo preparado (CLAUDE.md, README, .gitignore, página base mobile first).
