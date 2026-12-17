@@ -1,0 +1,96 @@
+/* =========================================================
+   Estilos base — mobile first
+   Primero se diseña para celular; las pantallas grandes
+   se ajustan al final con @media.
+   ========================================================= */
+
+/* Colores y medidas que se reusan en toda la app */
+:root {
+  --color-principal: #1f4e79;
+  --color-principal-oscuro: #163a5a;
+  --color-fondo: #f4f6f9;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1d2733;
+  --color-texto-suave: #5b6775;
+  --radio: 14px;
+  --sombra: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+/* Reinicio básico para que todo mida lo que dice */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+/* Encabezado: queda fijo arriba al hacer scroll */
+.encabezado {
+  position: sticky;
+  top: 0;
+  padding: 0.9rem 1rem;
+  padding-top: calc(0.9rem + env(safe-area-inset-top));
+  background: var(--color-principal);
+  color: #fff;
+  box-shadow: var(--sombra);
+}
+.encabezado__titulo { margin: 0; font-size: 1.25rem; }
+
+/* Zona central */
+.contenido {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Tarjeta blanca para agrupar contenido */
+.tarjeta {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.25rem;
+}
+.tarjeta h2 { margin-top: 0; font-size: 1.2rem; }
+.tarjeta p { color: var(--color-texto-suave); }
+
+/* Botón grande y cómodo para el dedo (mínimo 48 px de alto) */
+.boton {
+  font-family: inherit;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-principal);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.boton:active { background: var(--color-principal-oscuro); }
+.boton:focus-visible { outline: 3px solid #8bb8e8; outline-offset: 2px; }
+
+.mensaje { min-height: 1.5em; font-weight: 600; color: var(--color-principal); }
+
+.pie {
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* Pantallas grandes (tablet o compu) */
+@media (min-width: 768px) {
+  .contenido { padding: 2rem 1rem; }
+  .boton { width: auto; display: inline-block; }
+}
