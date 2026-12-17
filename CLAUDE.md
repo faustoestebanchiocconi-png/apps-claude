@@ -59,6 +59,7 @@ CLAUDE.md         → este archivo
 | 2026-12-17 | Estructura base: `index.html`, `css/`, `js/`, `img/`. |
 
 ## 6. Estado actual y próximos pasos
-- **Hecho:** repo preparado (CLAUDE.md, README, .gitignore, página base mobile first, GitHub Pages).
+- **Hecho:** repo preparado (CLAUDE.md, README, .gitignore, página base mobile first).
 - **Falta:** definir la app con la entrevista a Mariano, completar la sección 1 y proponer un plan de 3 a 6 etapas.
+- **Pendiente de Mariano:** activar GitHub Pages a mano (pasos en el README); Claude no tiene permiso para hacerlo desde su entorno.
 - **Problemas conocidos:** ninguno.

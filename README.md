@@ -5,10 +5,10 @@
 ## Cómo se usa
 Abrí el link desde el celular (o la compu). No hace falta instalar nada.
 
-**Link publicado:** https://faustoestebanchiocconi-png.github.io/apps-claude/
+**Link publicado:** https://faustoestebanchiocconi-png.github.io/apps-claude/ (funciona una vez activado GitHub Pages, ver abajo)
 
 ## Cómo activar GitHub Pages (paso a paso)
-Ya quedó activado. Si algún día hay que volver a hacerlo:
+Esto se hace una sola vez, desde la compu o el celular (en el navegador):
 
 1. Entrá al repo en GitHub: https://github.com/faustoestebanchiocconi-png/apps-claude
 2. Tocá **Settings** (Configuración), arriba a la derecha.
